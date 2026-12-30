@@ -20,9 +20,23 @@ Remap the dedicated **Copilot key** on Windows 11 laptops/keyboards to **Windows
 
 ---
 
-## 快速安装 / Quick Install
+## 快速使用 / Quick Start
 
-> 需要 **Windows 11**。建议在 **管理员 PowerShell** 中运行，以支持在管理员权限窗口内使用快捷键。
+> 需要 **Windows 11**（64 位）。
+
+### 方式一：直接下载预编译版本（最简单）/ Download Prebuilt Binary
+
+前往 [**Releases 页面**](https://github.com/623701095/CopilotVoiceKey/releases/latest) 下载：
+
+- **仅需立即体验**：下载 **`CopilotVoiceKey.exe`** 后直接双击运行（无窗口、无托盘图标），在任意输入框按一下键盘上的 **Copilot 键** 即可开始语音输入。
+- **需要开机静默自启 + 兼容管理员窗口**：下载并解压 **`CopilotVoiceKey-v1.0.0-win-x64.zip`**，在解压目录打开**管理员 PowerShell** 运行：
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
+  ```
+
+### 方式二：从源码一键编译安装 / Build & Install from Source
+
+> 建议在 **管理员 PowerShell** 中运行，以支持在管理员权限窗口内使用快捷键。
 
 ```powershell
 # 克隆或下载仓库并进入项目目录后执行：
