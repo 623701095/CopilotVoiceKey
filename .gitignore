@@ -1,0 +1,17 @@
+# Compiled binaries
+*.exe
+*.pdb
+*.dll
+bin/
+obj/
+
+# Debug & runtime logs
+*.log
+keylog.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+*.user

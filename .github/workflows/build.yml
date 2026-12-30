@@ -1,0 +1,25 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build CopilotVoiceKey.exe
+        shell: pwsh
+        run: .\scripts\build.ps1
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CopilotVoiceKey-win-x64
+          path: bin/CopilotVoiceKey.exe
