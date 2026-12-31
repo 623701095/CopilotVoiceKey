@@ -17,7 +17,7 @@ Stop-Process -Name "CopilotVoiceKey" -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 200
 
 # 2. Build directly into the install directory using Windows built-in csc.exe.
-& $buildScript -OutDir $installDir
+& $buildScript -OutDir $installDir -AppOnly
 Copy-Item -Path (Join-Path $repoRoot "src\CopilotVoiceKey.cs") -Destination $installedSrc -Force
 
 # 3. Verify self-check (struct size, keyboard hook, COM UIA/Core Audio).

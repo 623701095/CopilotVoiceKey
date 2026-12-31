@@ -14,12 +14,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build CopilotVoiceKey.exe
+      - name: Build CopilotVoiceKey & Setup Installer
         shell: pwsh
         run: .\scripts\build.ps1
 
-      - name: Upload build artifact
+      - name: Verify binaries
+        shell: pwsh
+        run: |
+          .\bin\CopilotVoiceKey.exe --self-check
+          if ($LASTEXITCODE -ne 0) { throw "App self-check failed ($LASTEXITCODE)" }
+          .\bin\CopilotVoiceKey-Setup.exe --self-check
+          if ($LASTEXITCODE -ne 0) { throw "Setup self-check failed ($LASTEXITCODE)" }
+
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: CopilotVoiceKey-win-x64
-          path: bin/CopilotVoiceKey.exe
+          path: |
+            bin/CopilotVoiceKey.exe
+            bin/CopilotVoiceKey-Setup.exe
