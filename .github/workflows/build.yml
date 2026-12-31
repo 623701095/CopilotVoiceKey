@@ -21,10 +21,10 @@ jobs:
       - name: Verify binaries
         shell: pwsh
         run: |
-          .\bin\CopilotVoiceKey.exe --self-check
-          if ($LASTEXITCODE -ne 0) { throw "App self-check failed ($LASTEXITCODE)" }
-          .\bin\CopilotVoiceKey-Setup.exe --self-check
-          if ($LASTEXITCODE -ne 0) { throw "Setup self-check failed ($LASTEXITCODE)" }
+          $p1 = Start-Process -FilePath .\bin\CopilotVoiceKey.exe -ArgumentList "--self-check" -Wait -PassThru
+          if ($p1.ExitCode -ne 0) { throw "App self-check failed ($($p1.ExitCode))" }
+          $p2 = Start-Process -FilePath .\bin\CopilotVoiceKey-Setup.exe -ArgumentList "--self-check" -Wait -PassThru
+          if ($p2.ExitCode -ne 0) { throw "Setup self-check failed ($($p2.ExitCode))" }
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
